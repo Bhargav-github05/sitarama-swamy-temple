@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>శ్రీ సీతారామస్వామి దేవాలయం — Official Website</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="brand">
+      <div class="brand-badge">ॐ</div>
+      <div>
+        <div class="brand-title">శ్రీ సీతారామస్వామి దేవాలయం</div>
+        <div class="brand-sub">సత్తెనపల్లె, పల్నాడు జిల్లా</div>
+      </div>
+    </div>
+
+    <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      ☰
+    </button>
+
+    <nav class="nav-links" id="nav-links">
+      <a href="#home">Home</a>
+      <a href="#timings">Timings</a>
+      <a href="#festivals">Festivals</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#legacy">The Legacy</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-inner">
+      <p class="mantra-te">జై శ్రీ రామ్ || జై జై శ్రీ రామ్</p>
+      <p class="mantra-en">Sri Ramaya Namah || Jai Sri Ram</p>
+
+      <h1>శ్రీ సీతారామ స్వామి దేవాలయం</h1>
+      <p class="hero-te">మహేంద్ర సంఘం</p>
+
+      <p class="hero-desc">
+        శ్రీరామ రామ రామేతి రమే రామే మనోరమే, సహస్రనామ తత్తుల్యం రామ నామ వరాననే
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#legacy" class="btn-primary">Temple Legacy</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Temple Timings & Pujas Section -->
+  <section id="timings" class="section-white">
+    <h2 class="section-title">Temple Timings &amp; Pujas</h2>
+    <div class="title-underline"></div>
+
+    <div class="timings-grid">
+      <!-- Card 1: Right Now -->
+      <div class="card-right-now">
+        <div class="rn-label">Right Now</div>
+        <div id="live-clock" class="rn-time">12:00 PM</div>
+
+        <div class="rn-box">
+          <div id="temple-status" class="rn-status">
+            <span id="status-dot" class="dot"></span>
+            <span id="status-text">Temple Open</span>
+          </div>
+          <p class="rn-small">Morning: 6:00 AM – 12:30 PM</p>
+          <p class="rn-muted">Evening: 5:00 PM – 8:30 PM</p>
+        </div>
+
+        <div class="rn-hours">
+          All Days: 6:00 AM – 12:30 PM, 5:00 PM – 8:30 PM
+        </div>
+      </div>
+
+      <!-- Card 2: Upcoming Special Days -->
+      <div id="special-days" class="card-panel card-bordered-gold">
+        <h3 class="panel-heading">Upcoming Special Days</h3>
+
+        <div class="fest-item">
+          <div class="fest-icon">🔱</div>
+          <div>
+            <div class="fest-name">Maha Shivaratri</div>
+            <div class="fest-date">Saturday, March 6, 2027</div>
+            <div class="fest-note">Special celebrations, kalyanam, and annadanam.</div>
+          </div>
+        </div>
+
+        <div class="fest-item">
+          <div class="fest-icon">🥭</div>
+          <div>
+            <div class="fest-name">Ugadi</div>
+            <div class="fest-date">Wednesday, April 7, 2027 (Chaitra Shukla Paksha Pratipada)</div>
+            <div class="fest-note">Telugu New Year.</div>
+          </div>
+        </div>
+
+        <div class="fest-item">
+          <div class="fest-icon">🏹</div>
+          <div>
+            <div class="fest-name">Sri Rama Navami</div>
+            <div class="fest-date">Thursday, April 15, 2027 (Chaitra Shukla Navami)</div>
+            <div class="fest-note">Special celebrations, kalyanam, and annadanam.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Festivals Section -->
+  <section id="festivals" class="section-cream">
+    <h2 class="section-title">Temple Festivals</h2>
+    <p class="section-subtitle">
+      Sacred Utsavams &amp; Celebrations (Tap any festival to view photos &amp; history)
+    </p>
+    <div class="title-underline-dual"></div>
+
+    <div class="festivals-grid">
+      <a href="#festival-modal" class="festival-card festival-link" onclick="openFestivalModal(event, 'ramaNavami')">
+        <div class="festival-photo-box">
+          <img src="Images/festival1.jpeg" alt="Sri Rama Navami">
+        </div>
+        <div class="festival-info">
+          <h3 class="festival-title">Sri Rama Navami</h3>
+          <p class="festival-desc">
+            Grand celestial kalyanam, special alankaram, panakam distribution, and devotional bhajans.
+          </p>
+          <span class="view-details-link">View History &amp; Photos &rarr;</span>
+        </div>
+      </a>
+
+      <a href="#festival-modal" class="festival-card festival-link" onclick="openFestivalModal(event, 'vinayakaChavithi')">
+        <div class="festival-photo-box">
+          <img src="Images/festival2.jpeg" alt="Vinayaka Chavithi">
+        </div>
+        <div class="festival-info">
+          <h3 class="festival-title">Vinayaka Chavithi</h3>
+          <p class="festival-desc">
+            Clay idol installation, modaks, durva grass offerings, daily aarti, and community darshan.
+          </p>
+          <span class="view-details-link">View History &amp; Photos &rarr;</span>
+        </div>
+      </a>
+
+      <a href="#festival-modal" class="festival-card festival-link" onclick="openFestivalModal(event, 'vijayaDasami')">
+        <div class="festival-photo-box">
+          <img src="Images/festival3.jpeg" alt="Vijaya Dasami">
+        </div>
+        <div class="festival-info">
+          <h3 class="festival-title">Vijaya Dasami</h3>
+          <p class="festival-desc">
+            Traditional mandapam decoration, daily evening aarti, and community prasadam offerings.
+          </p>
+          <span class="view-details-link">View History &amp; Photos &rarr;</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Full-Screen Festival View -->
+  <div id="festival-modal" class="fullscreen-festival" aria-hidden="true">
+    <div class="fullscreen-topbar">
+      <button type="button" class="back-btn" onclick="closeFestivalModal()">&larr; Back to Temple</button>
+      <span id="modal-tag" class="festival-tag"></span>
+    </div>
+
+    <div class="fullscreen-content">
+      <h1 id="modal-title" class="fullscreen-title"></h1>
+
+      <div class="modal-history">
+        <h3>History &amp; Significance</h3>
+        <p id="modal-history-text"></p>
+      </div>
+
+      <h3 class="modal-gallery-heading">Festival Photos (<span id="modal-photo-count">0</span>)</h3>
+      <div id="modal-photos-grid" class="modal-photos-grid"></div>
+    </div>
+  </div>
+
+  <!-- Gallery Section -->
+  <section id="gallery" class="section-cream">
+    <h2 class="section-title">Gallery</h2>
+    <p class="section-subtitle">
+      Happy Moments
+    </p>
+    <div class="title-underline-dual"></div>
+
+    <div class="gallery-wrapper">
+      <button type="button" class="arrow-btn arrow-left" onclick="prevSlide()" aria-label="Previous photo">&lt;</button>
+      <img id="gallery-img" src="Images/bhargav.jpeg" alt="Sri Sita Rama Lakshmana Swamy Darshan">
+      <button type="button" class="arrow-btn arrow-right" onclick="nextSlide()" aria-label="Next photo">&gt;</button>
+    </div>
+    <p id="gallery-caption" class="gallery-caption">Sri Sita Rama Lakshmana Swamy Darshan</p>
+  </section>
+
+  <!-- Committee Members Section -->
+  <section id="committee" class="section-white">
+    <h2 class="section-title">Committee Members</h2>
+    <p class="section-subtitle">
+      Temple Trust &amp; Management Committee
+    </p>
+    <div class="title-underline-dual"></div>
+
+    <div class="committee-grid">
+      <article class="member-card">
+        <div class="member-photo-box">
+          <img src="Images/member4.jpeg" alt="Committee Member 1">
+        </div>
+        <div class="member-info">
+          <h3 class="member-name">తుమ్మల శ్యామ్</h3>
+          <p class="member-role">అధ్యక్షుడు</p>
+        </div>
+      </article>
+
+      <article class="member-card">
+        <div class="member-photo-box">
+          <img src="Images/member1.jpeg" alt="Committee Member 2">
+        </div>
+        <div class="member-info">
+          <h3 class="member-name">చందా అంజినేయులు</h3>
+          <p class="member-role">సెక్రటరీ</p>
+        </div>
+      </article>
+
+      <article class="member-card">
+        <div class="member-photo-box">
+          <img src="Images/member3.jpeg" alt="Committee Member 3">
+        </div>
+        <div class="member-info">
+          <h3 class="member-name">xxxxx</h3>
+          <p class="member-role">కార్యదర్శి</p>
+        </div>
+      </article>
+
+      <article class="member-card">
+        <div class="member-photo-box">
+          <img src="Images/member2.jpeg" alt="Committee Member 4">
+        </div>
+        <div class="member-info">
+          <h3 class="member-name">xxx</h3>
+          <p class="member-role">సహాయ కార్యదర్శి</p>
+        </div>
+      </article>
+
+      <article class="member-card">
+        <div class="member-photo-box">
+          <img src="Images/member5.jpeg" alt="Committee Member 5">
+        </div>
+        <div class="member-info">
+          <h3 class="member-name">xxxx</h3>
+          <p class="member-role">ట్రెజరార్</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- The Legacy Section -->
+  <section id="legacy" class="legacy-section">
+    <div class="legacy-container">
+      <div class="legacy-header">
+        <span class="legacy-badge">చరిత్ర &amp; వారసత్వం</span>
+        <h2 class="legacy-title">The Legacy of Sri Sitarama Swamy Temple</h2>
+        <p class="legacy-subtitle">
+          Sattenapalle, Palnadu district.
+        </p>
+      </div>
+
+      <div class="legacy-story">
+        <h3 class="legacy-heading legacy-heading-bold">శ్రీ మహేంద్ర సంఘం వారి శ్రీరామ మందిరం</h3>
+        <p class="legacy-paragraph">
+          1983లో స్థాపించబడిన శ్రీ మనహేంద్ర సంఘం వారి శ్రీ రామ మందిరం స్థానిక భక్తులకు ఎంతో పవిత్రమైన ఆధ్యాత్మిక కేంద్రంగా, ఒక ముఖ్యమైన గుర్తింపుగా నిలుస్తోంది. నాలుగు దశాబ్దాలకు పైగా ఈ ఆలయం భక్తికి, విశ్వాసానికి మరియు సాంస్కృతిక ఐక్యతకు ప్రతీకగా విరాజిల్లుతోంది. శ్రీరామచంద్రమూర్తి కొలువైన ఈ మందిరానికి అన్ని వయసుల భక్తులు నిత్యం విచ్చేసి స్వామివారి ఆశీస్సులు పొందుతూ మనశ్శాంతిని అనుభవిస్తారు. తెలుగువారి సంప్రదాయ పండుగలన్నింటినీ ఎంతో వైభవంగా, భక్తిశ్రద్ధలతో మరియు అందరి భాగస్వామ్యంతో నిర్వహించడంలో ఈ ఆలయం ప్రత్యేక గుర్తింపు పొందింది. ఏడాది పొడవునా శ్రీరామ నవమి, ఉగాది, వినాయక చవితి, దసరా, దీపావళి మరియు సంక్రాంతి వంటి ప్రధాన పండుగలు ఇక్కడ అత్యంత వేడుకగా జరుగుతాయి. ముఖ్యంగా శ్రీరామ నవమి సమయంలో ప్రత్యేక పూజలు, సీతారామ కళ్యాణం, భజనలు మరియు అన్నదాన కార్యక్రమాలతో ఆలయ ప్రాంగణమంతా ఆధ్యాత్మిక శోభను సంతరించుకుంటుంది. ప్రతి పండుగను వేద సంప్రదాయాలకు అనుగుణంగా నిర్వహిస్తూ, మన ఘనమైన తెలుగు వారసత్వాన్ని నేటి తరానికి అందిస్తున్నారు. కేవలం పూజలకే పరిమితం కాకుండా, పరిసర ప్రాంతాల కుటుంబాల మధ్య ఐక్యతను, సేవా భావాన్ని మరియు సాంస్కృతిక గౌరవాన్ని ఈ మందిరం పెంపొందిస్తోంది. ప్రతి కార్యక్రమం ప్రశాంతంగా, భక్తులకు ఆధ్యాత్మిక ఆనందాన్ని కలిగించేలా సంఘం సభ్యులు మరియు స్వచ్ఛంద సేవకులు నిరంతరం కృషి చేస్తున్నారు. నేటికీ శ్రీ మనహేంద్ర సంఘం వారి శ్రీ రామ మందిరం భక్తికి మరియు తెలుగు సంస్కృతికి ఒక శాశ్వత దీపస్తంభంలా వెలుగొందుతోంది.
+        </p>
+        <div class="legacy-sloka-box">
+          <p class="legacy-sloka-text">
+            శ్రీరామచంద్రచరణౌ bhargav   bhargav మనసా స్మరామి శ్రీరామచంద్రచరణౌ వచసా గృణామి |<br>
+            శ్రీరామచంద్రచరణౌ శిరసా నమామి శ్రీరామచంద్రచరణౌ శరణం ప్రపద్యే ||
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Legacy & Contact Footer -->
+  <footer id="temple-footer" class="footer">
+    <div id="contact">
+      <strong>శ్రీ సీతారామస్వామి దేవాలయం</strong> — సత్తెనపల్లె, పల్నాడు జిల్లా
+    </div>
+    <p>Contact: Bhargav@gmail.com | Website Designed by : Bhargav Chanda</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
