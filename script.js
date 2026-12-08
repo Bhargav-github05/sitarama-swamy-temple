@@ -45,45 +45,8 @@ function updateClock() {
 updateClock();
 setInterval(updateClock, 1000);
 
-// 3. Automatic Image Discovery Helper for Any Folder
-function probeSingleImage(src) {
-  return new Promise((resolve) => {
-    const probe = new Image();
-    probe.onload = () => resolve(src);
-    probe.onerror = () => resolve(null);
-    probe.src = src;
-  });
-}
-
-async function discoverFolderImages({
-  folder,
-  seedFiles = [],
-  prefixes = ["picture", "photo", "img"],
-  maxIndex = 30,
-  extensions = ["jpeg", "jpg", "png", "webp"]
-}) {
-  const candidates = new Set(seedFiles);
-
-  for (const prefix of prefixes) {
-    for (const ext of extensions) {
-      candidates.add(`${folder}/${prefix}.${ext}`);
-      for (let i = 0; i <= maxIndex; i++) {
-        candidates.add(`${folder}/${prefix}${i}.${ext}`);
-        candidates.add(`${folder}/${prefix}_${i}.${ext}`);
-        candidates.add(`${folder}/${prefix}-${i}.${ext}`);
-      }
-    }
-  }
-
-  const results = await Promise.all(
-    Array.from(candidates).map((src) => probeSingleImage(src))
-  );
-
-  return results.filter(Boolean);
-}
-
-// 4. Gallery Slideshow inside "Images" Folder
-const fallbackSlides = [
+// 3. Gallery Slideshow inside "Images" Folder
+const slides = [
   { src: "Images/bhargav.jpeg", caption: "Sri Sita Rama Lakshmana Swamy Darshan" },
   { src: "Images/photo2.jpeg", caption: "Sacred Temple Rajagopuram" },
   { src: "Images/photo3.jpeg", caption: "Sri Maha Ganapathi Festival Decoration" },
@@ -91,24 +54,7 @@ const fallbackSlides = [
   { src: "Images/photo5.jpeg", caption: "Special Utsavam & Temple Poster" }
 ];
 
-const captionMap = {
-  "Images/bhargav.jpeg": "Sri Sita Rama Lakshmana Swamy Darshan",
-  "Images/photo2.jpeg": "Sacred Temple Rajagopuram",
-  "Images/photo3.jpeg": "Sri Maha Ganapathi Festival Decoration",
-  "Images/photo4.jpeg": "Sri Anjaneya Swamy Alankaram",
-  "Images/photo5.jpeg": "Special Utsavam & Temple Poster"
-};
-
-let slides = [...fallbackSlides];
 let currentIndex = 0;
-
-function formatCaptionFromPath(src) {
-  if (captionMap[src]) return captionMap[src];
-  const filename = src.split("/").pop().replace(/\.[^.]+$/, "");
-  return filename
-    .replace(/[-_]+/g, " ")
-    .replace(/\b\w/g, (ch) => ch.toUpperCase());
-}
 
 function renderSlide() {
   const imgEl = document.getElementById("gallery-img");
@@ -160,25 +106,9 @@ if (galleryWrapper) {
   );
 }
 
-async function loadGalleryImages() {
-  const found = await discoverFolderImages({
-    folder: "Images",
-    seedFiles: fallbackSlides.map((s) => s.src),
-    prefixes: ["photo", "bhargav", "gallery", "temple", "img"],
-    maxIndex: 30
-  });
+renderSlide();
 
-  if (found.length > 0) {
-    slides = found.map((src) => ({
-      src,
-      caption: formatCaptionFromPath(src)
-    }));
-    currentIndex = 0;
-    renderSlide();
-  }
-}
-
-// 5. Festival History & Auto-Loaded Photo Collections
+// 4. Festival History & Photo Collections
 const festivalDetails = {
   ramaNavami: {
     folder: "Images/SriRamaNavami",
@@ -237,15 +167,15 @@ function renderModalPhotos(title, photos) {
 
   photosGrid.innerHTML = photos
     .map(
-      (src) =>
-        `<img src="${src}" alt="${title}" loading="lazy" onerror="this.style.display='none'">`
+      (src, idx) =>
+        `<img src="${src}" alt="${title} - Photo ${idx + 1}" loading="lazy">`
     )
     .join("");
 
   if (countEl) countEl.textContent = photos.length;
 }
 
-async function openFestivalModal(event, festivalKey) {
+function openFestivalModal(event, festivalKey) {
   if (event) event.preventDefault();
   const data = festivalDetails[festivalKey];
   const modal = document.getElementById("festival-modal");
@@ -255,27 +185,12 @@ async function openFestivalModal(event, festivalKey) {
   document.getElementById("modal-title").textContent = data.title;
   document.getElementById("modal-history-text").textContent = data.history;
 
-  // Render known/cached photos immediately, then refresh with any newly added files
   renderModalPhotos(data.title, data.photos);
 
   modal.classList.add("active");
   modal.setAttribute("aria-hidden", "false");
   modal.scrollTop = 0;
   document.body.style.overflow = "hidden";
-
-  if (data.folder) {
-    const discovered = await discoverFolderImages({
-      folder: data.folder,
-      seedFiles: data.photos,
-      prefixes: ["picture", "photo", "img"],
-      maxIndex: 35
-    });
-
-    if (discovered.length > 0) {
-      data.photos = discovered;
-      renderModalPhotos(data.title, data.photos);
-    }
-  }
 }
 
 function closeFestivalModal() {
@@ -288,20 +203,4 @@ function closeFestivalModal() {
 
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") closeFestivalModal();
-});
-
-// Preload gallery and festival folders in the background
-loadGalleryImages();
-Object.keys(festivalDetails).forEach(async (key) => {
-  const entry = festivalDetails[key];
-  if (!entry.folder) return;
-  const found = await discoverFolderImages({
-    folder: entry.folder,
-    seedFiles: entry.photos,
-    prefixes: ["picture", "photo", "img"],
-    maxIndex: 35
-  });
-  if (found.length > 0) {
-    entry.photos = found;
-  }
 });
