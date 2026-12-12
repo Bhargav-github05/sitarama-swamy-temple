@@ -47,11 +47,11 @@ setInterval(updateClock, 1000);
 
 // 3. Gallery Slideshow inside "Images" Folder
 const slides = [
-  { src: "Images/bhargav.jpeg", caption: "Sri Sita Rama Lakshmana Swamy Darshan" },
-  { src: "Images/photo2.jpeg", caption: "Sacred Temple Rajagopuram" },
-  { src: "Images/photo3.jpeg", caption: "Sri Maha Ganapathi Festival Decoration" },
-  { src: "Images/photo4.jpeg", caption: "Sri Anjaneya Swamy Alankaram" },
-  { src: "Images/photo5.jpeg", caption: "Special Utsavam & Temple Poster" }
+  { src: "Images/bhargav.jpeg", caption: "" },
+  { src: "Images/photo2.jpeg", caption: "" },
+  { src: "Images/photo3.jpeg", caption: "" },
+  { src: "Images/photo4.jpeg", caption: " " },
+  { src: "Images/photo5.jpeg", caption: "" }
 ];
 
 let currentIndex = 0;
@@ -120,7 +120,31 @@ const festivalDetails = {
       "Images/SriRamaNavami/picture.jpeg",
       "Images/SriRamaNavami/picture1.jpeg",
       "Images/SriRamaNavami/picture2.jpeg",
-      "Images/SriRamaNavami/picture3.jpeg"
+      "Images/SriRamaNavami/picture3.jpeg",
+      "Images/SriRamaNavami/picture4.jpeg",
+      "Images/SriRamaNavami/picture5.jpeg",
+      "Images/SriRamaNavami/picture6.jpeg",
+      "Images/SriRamaNavami/picture7.jpeg",
+      "Images/SriRamaNavami/picture8.jpeg",
+      "Images/SriRamaNavami/picture9.jpeg",
+      "Images/SriRamaNavami/picture10.jpeg",
+      "Images/SriRamaNavami/picture11.jpeg",
+      "Images/SriRamaNavami/picture12.jpeg",
+      "Images/SriRamaNavami/picture13.jpeg",
+      "Images/SriRamaNavami/picture14.jpeg",
+      "Images/SriRamaNavami/picture15.jpeg",
+      "Images/SriRamaNavami/picture16.jpeg",
+      "Images/SriRamaNavami/picture17.jpeg",
+      "Images/SriRamaNavami/picture18.jpeg",
+      "Images/SriRamaNavami/picture19.jpeg",
+      "Images/SriRamaNavami/picture20.jpeg",
+      "Images/SriRamaNavami/picture21.jpeg",
+      "Images/SriRamaNavami/picture22.jpeg",
+      "Images/SriRamaNavami/picture23.jpeg",
+      "Images/SriRamaNavami/picture24.jpeg",
+      "Images/SriRamaNavami/picture25.jpeg",
+      "Images/SriRamaNavami/picture26.jpeg",
+      "Images/SriRamaNavami/picture27.jpeg"
     ]
   },
   vinayakaChavithi: {
@@ -138,7 +162,17 @@ const festivalDetails = {
       "Images/ganesh/picture5.jpeg",
       "Images/ganesh/picture6.jpeg",
       "Images/ganesh/picture7.jpeg",
-      "Images/ganesh/picture8.jpeg"
+      "Images/ganesh/picture8.jpeg",
+      "Images/ganesh/picture9.jpeg",
+      "Images/ganesh/picture10.jpeg",
+      "Images/ganesh/picture11.jpeg",
+      "Images/ganesh/picture12.jpeg",
+      "Images/ganesh/picture13.jpeg",
+      "Images/ganesh/picture14.jpeg",
+      "Images/ganesh/picture15.jpeg",
+      "Images/ganesh/picture16.jpeg",
+      "Images/ganesh/picture17.jpeg",
+      "Images/ganesh/picture18.jpeg"
     ]
   },
   vijayaDasami: {
@@ -155,10 +189,112 @@ const festivalDetails = {
       "Images/dasara/picture4.jpeg",
       "Images/dasara/picture5.jpeg",
       "Images/dasara/picture6.jpeg",
-      "Images/dasara/picture7.jpeg"
+      "Images/dasara/picture7.jpeg",
+      "Images/dasara/picture8.jpeg",
+      "Images/dasara/picture9.jpeg",
+      "Images/dasara/picture10.jpeg",
+      "Images/dasara/picture11.jpeg",
+      "Images/dasara/picture12.jpeg",
+      "Images/dasara/picture13.jpeg",
+      "Images/dasara/picture14.jpeg",
+      "Images/dasara/picture15.jpeg",
+      "Images/dasara/picture16.jpeg",
+      "Images/dasara/picture17.jpeg",
+      "Images/dasara/picture18.jpeg",
+      "Images/dasara/picture19.jpeg",
+      "Images/dasara/picture20.jpeg",
+      "Images/dasara/picture21.jpeg",
+      "Images/dasara/picture22.jpeg",
+      "Images/dasara/picture23.jpeg",
+      "Images/dasara/picture24.jpeg",
+      "Images/dasara/picture25.jpeg",
+      "Images/dasara/picture26.jpeg",
+      "Images/dasara/picture27.jpeg",
+      "Images/dasara/picture28.jpeg",
+      "Images/dasara/picture29.jpeg",
+      "Images/dasara/picture30.jpeg",
+      "Images/dasara/picture31.jpeg",
+      "Images/dasara/picture32.jpeg",
+      "Images/dasara/picture33.jpeg",
+      "Images/dasara/picture34.jpeg",
+      "Images/dasara/picture35.jpeg",
+      "Images/dasara/picture36.jpeg",
+      "Images/dasara/picture37.jpeg",
+      "Images/dasara/picture38.jpeg",
+      "Images/dasara/picture39.jpeg",
+      "Images/dasara/picture40.jpeg"
     ]
   }
 };
+
+// 5. Modal Auto-Scroll Controls
+let modalScrollInterval = null;
+let isModalScrollPaused = false;
+let scrollAccumulator = 0;
+const MODAL_SCROLL_SPEED_PX_PER_SEC = 36;
+
+function stopModalAutoScroll() {
+  if (modalScrollInterval !== null) {
+    clearInterval(modalScrollInterval);
+    modalScrollInterval = null;
+  }
+  scrollAccumulator = 0;
+}
+
+function startModalAutoScroll() {
+  const modal = document.getElementById("festival-modal");
+  if (!modal) return;
+
+  stopModalAutoScroll();
+  isModalScrollPaused = false;
+
+  const tickMs = 20;
+  modalScrollInterval = setInterval(() => {
+    if (!modal.classList.contains("active") || isModalScrollPaused) return;
+
+    const maxScroll = modal.scrollHeight - modal.clientHeight;
+    if (maxScroll <= 0) return;
+
+    scrollAccumulator += (MODAL_SCROLL_SPEED_PX_PER_SEC * tickMs) / 1000;
+    const step = Math.floor(scrollAccumulator);
+
+    if (step >= 1) {
+      scrollAccumulator -= step;
+      if (modal.scrollTop + step >= maxScroll) {
+        modal.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        modal.scrollTop += step;
+      }
+    }
+  }, tickMs);
+}
+
+const festivalModalEl = document.getElementById("festival-modal");
+if (festivalModalEl) {
+  festivalModalEl.addEventListener(
+    "wheel",
+    () => {
+      isModalScrollPaused = true;
+    },
+    { passive: true }
+  );
+
+  festivalModalEl.addEventListener(
+    "touchstart",
+    () => {
+      isModalScrollPaused = true;
+    },
+    { passive: true }
+  );
+
+  festivalModalEl.addEventListener("mouseenter", () => {
+    isModalScrollPaused = true;
+  });
+
+  festivalModalEl.addEventListener("mouseleave", () => {
+    isModalScrollPaused = false;
+  });
+}
 
 function renderModalPhotos(title, photos) {
   const photosGrid = document.getElementById("modal-photos-grid");
@@ -168,7 +304,7 @@ function renderModalPhotos(title, photos) {
   photosGrid.innerHTML = photos
     .map(
       (src, idx) =>
-        `<img src="${src}" alt="${title} - Photo ${idx + 1}" loading="lazy">`
+        `<img src="${src}" alt="${title} - Photo ${idx + 1}" loading="eager">`
     )
     .join("");
 
@@ -191,9 +327,12 @@ function openFestivalModal(event, festivalKey) {
   modal.setAttribute("aria-hidden", "false");
   modal.scrollTop = 0;
   document.body.style.overflow = "hidden";
+
+  startModalAutoScroll();
 }
 
 function closeFestivalModal() {
+  stopModalAutoScroll();
   const modal = document.getElementById("festival-modal");
   if (!modal) return;
   modal.classList.remove("active");
