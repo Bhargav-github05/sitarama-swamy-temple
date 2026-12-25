@@ -47,11 +47,26 @@ setInterval(updateClock, 1000);
 
 // 3. Gallery Slideshow inside "Images" Folder
 const slides = [
-  { src: "Images/bhargav.jpeg", caption: "" },
-  { src: "Images/photo2.jpeg", caption: "" },
-  { src: "Images/photo3.jpeg", caption: "" },
-  { src: "Images/photo4.jpeg", caption: " " },
-  { src: "Images/photo5.jpeg", caption: "" }
+  {
+    src: "Images/bhargav.jpeg",
+    caption: "Sri Mahendra Sangham Sri Rama Mandiram Gopuram — Sattenapalli, Palnadu District"
+  },
+  {
+    src: "Images/photo2.jpeg",
+    caption: "Sri Anjaneya Swamy Darshan at Medara Sangam Sri Rama Mandiram, Sattenapalle"
+  },
+  {
+    src: "Images/photo3.jpeg",
+    caption: "15 Feet Coconut Narikela Ganapati — Medara Sangam Ganesh Mahotsavam, Sattenapalli"
+  },
+  {
+    src: "Images/photo4.jpeg",
+    caption: "Medara Sangam Sattenapalli — 38th Anniversary 15 Feet Narikela Ganapati Celebration"
+  },
+  {
+    src: "Images/photo5.jpeg",
+    caption: "Sri Sita Rama Lakshmana Hanuman Swamy Darshan — Sri Rama Navami, Mahendra Sangam"
+  }
 ];
 
 let currentIndex = 0;
@@ -304,7 +319,7 @@ function renderModalPhotos(title, photos) {
   photosGrid.innerHTML = photos
     .map(
       (src, idx) =>
-        `<img src="${src}" alt="${title} - Photo ${idx + 1}" loading="eager">`
+        `<img src="${src}" alt="${title} at Sri Mahendra Sangham Medara Sangam Sattenapalli - Photo ${idx + 1}" loading="${idx < 2 ? "eager" : "lazy"}" decoding="async">`
     )
     .join("");
 
